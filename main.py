@@ -36,8 +36,16 @@ def 정제(행들, 설정):
             버림["수치가 비어 있음"] += 1
             continue
 
+        숫자문자열 = 원값.strip()
+        if "," in 숫자문자열 and not re.fullmatch(
+            r"[+-]?\d{1,3}(?:,\d{3})+",
+            숫자문자열,
+        ):
+            버림["숫자가 아님"] += 1
+            continue
+
         try:
-            값 = int(원값)
+            값 = int(숫자문자열.replace(",", ""))
         except ValueError:
             match = re.fullmatch(
                 r"(\d{1,2}):(\d{2})~(\d{1,2}):(\d{2})",
