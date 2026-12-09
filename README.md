@@ -5,33 +5,7 @@
 프로그램은 `시간` 열의 정수와 `HH:MM~HH:MM` 시간 구간을 분석합니다. 시간 구간은
 경과시간으로 바꾸며, 종료 시각이 시작 시각보다 이르거나 같으면 다음 날로 봅니다.
 
-## 프로젝트 파일
 
-```text
-ai-final-project/
-├── main.py
-├── config.py
-├── test_project.py
-├── data/
-│   └── 수면기록.csv
-├── README.md
-├── prompts.md
-└── reflection.md
-```
-
-## 실행 방법
-
-프로젝트 루트에서 프로그램과 테스트를 실행합니다.
-
-```bash
-python -m pip install matplotlib pytest
-python3 main.py
-pytest -q
-```
-
-프로그램을 실행하면 분류별 합계가 UTF-8 BOM 인코딩의 `결과.csv`와 막대그래프
-`결과.png`로 저장됩니다. 같은 경로의 기존 파일은 새 결과로 덮어씁니다.
-그래프 글꼴은 Windows의 `Malgun Gothic`을 사용합니다.
 
 ## 분석 명세
 
