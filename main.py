@@ -9,6 +9,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
+import re
 
 import config
 
@@ -38,8 +39,29 @@ def 정제(행들, 설정):
         try:
             값 = int(원값)
         except ValueError:
-            버림["숫자가 아님"] += 1
-            continue
+            match = re.fullmatch(
+                r"(\d{1,2}):(\d{2})~(\d{1,2}):(\d{2})",
+                원값.strip(),
+            )
+            if match is None:
+                버림["숫자가 아님"] += 1
+                continue
+
+            시작_시, 시작_분, 종료_시, 종료_분 = map(int, match.groups())
+            if (
+                시작_시 > 23
+                or 종료_시 > 23
+                or 시작_분 > 59
+                or 종료_분 > 59
+            ):
+                버림["범위 밖"] += 1
+                continue
+
+            시작 = 시작_시 * 60 + 시작_분
+            종료 = 종료_시 * 60 + 종료_분
+            if 종료 <= 시작:
+                종료 += 24 * 60
+            값 = (종료 - 시작) / 60
 
         if 값 < 0 or 값 > 설정["최댓값"]:
             버림["범위 밖"] += 1
@@ -48,6 +70,13 @@ def 정제(행들, 설정):
         남김.append((행[설정["날짜열"]], 분류, 값))
 
     return 남김, 버림
+
+
+def 숫자_표시(값):
+    """정수에 해당하는 실수는 소수점 없이 천 단위 구분으로 표시한다."""
+    if isinstance(값, float) and 값.is_integer():
+        값 = int(값)
+    return format(값, ",")
 
 
 def 분석하고_출력하기(남김, 설정):
@@ -62,7 +91,7 @@ def 분석하고_출력하기(남김, 설정):
             합계[분류] = 0
         합계[분류] = 합계[분류] + 값
     for 분류 in sorted(합계, key=lambda k: -합계[k]):
-        print("  %-12s %10s %s" % (분류, format(합계[분류], ","), 단위))
+        print("  %-12s %10s %s" % (분류, 숫자_표시(합계[분류]), 단위))
 
     print()
     print("[분류별 건수]")
@@ -83,7 +112,7 @@ def 분석하고_출력하기(남김, 설정):
         if 값 > 최대[분류]:
             최대[분류] = 값
     for 분류 in sorted(최대, key=lambda k: -최대[k]):
-        print("  %-12s %10s %s" % (분류, format(최대[분류], ","), 단위))
+        print("  %-12s %10s %s" % (분류, 숫자_표시(최대[분류]), 단위))
 
     print()
     if len(남김) > 0:
