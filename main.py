@@ -11,7 +11,16 @@
 import csv
 import re
 
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+
 import config
+
+plt.rcParams["font.family"] = "Malgun Gothic"
+plt.rcParams["axes.unicode_minus"] = False
 
 
 def 읽기(경로):
@@ -96,6 +105,17 @@ def 내보내기(합계, 경로="결과.csv"):
             쓰기.writerow([분류, 값])
 
 
+def 그래프(합계, 경로="결과.png"):
+    """분류별 합계를 막대그래프로 저장한다."""
+    fig, ax = plt.subplots()
+    try:
+        ax.bar(list(합계.keys()), list(합계.values()))
+        ax.set_title("분류별 합계")
+        fig.savefig(경로, dpi=150, bbox_inches="tight")
+    finally:
+        plt.close(fig)
+
+
 def 분석하고_출력하기(남김, 설정):
     """분류별 합계 · 건수 · 최댓값과 전체 평균을 화면에 찍는다."""
     단위 = 설정["단위"]
@@ -141,6 +161,7 @@ def 분석하고_출력하기(남김, 설정):
         print("전체 평균: 분석할 행이 없습니다")
 
     내보내기(합계)
+    그래프(합계)
 
 
 def main():

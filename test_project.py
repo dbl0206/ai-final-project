@@ -107,7 +107,7 @@ def test_sleep_csv_regression():
     }
 
 
-def test_analysis_exports_sorted_csv_with_utf8_bom(tmp_path, monkeypatch):
+def test_analysis_exports_csv_and_png(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     rows = [
         ("d1", "낮잠", 1.5),
@@ -125,3 +125,6 @@ def test_analysis_exports_sorted_csv_with_utf8_bom(tmp_path, monkeypatch):
             ["밤잠", "6"],
             ["낮잠", "3.5"],
         ]
+    assert (tmp_path / "결과.png").read_bytes().startswith(
+        b"\x89PNG\r\n\x1a\n"
+    )

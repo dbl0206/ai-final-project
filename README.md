@@ -24,12 +24,14 @@ ai-final-project/
 프로젝트 루트에서 프로그램과 테스트를 실행합니다.
 
 ```bash
+python -m pip install matplotlib pytest
 python3 main.py
 pytest -q
 ```
 
-프로그램을 실행하면 분류별 합계가 UTF-8 BOM 인코딩의 `결과.csv`에도 저장됩니다.
-같은 경로의 기존 파일은 새 결과로 덮어씁니다. 테스트 실행에는 `pytest`가 필요합니다.
+프로그램을 실행하면 분류별 합계가 UTF-8 BOM 인코딩의 `결과.csv`와 막대그래프
+`결과.png`로 저장됩니다. 같은 경로의 기존 파일은 새 결과로 덮어씁니다.
+그래프 글꼴은 Windows의 `Malgun Gothic`을 사용합니다.
 
 ## 분석 명세
 
