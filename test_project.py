@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 
 import config
@@ -104,3 +105,23 @@ def test_sleep_csv_regression():
         "숫자가 아님": 0,
         "범위 밖": 0,
     }
+
+
+def test_analysis_exports_sorted_csv_with_utf8_bom(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    rows = [
+        ("d1", "낮잠", 1.5),
+        ("d2", "밤잠", 6),
+        ("d3", "낮잠", 2),
+    ]
+
+    main.분석하고_출력하기(rows, config.설정())
+
+    output_path = tmp_path / "결과.csv"
+    assert output_path.read_bytes().startswith(b"\xef\xbb\xbf")
+    with output_path.open(encoding="utf-8-sig", newline="") as f:
+        assert list(csv.reader(f)) == [
+            ["분류", "합계"],
+            ["밤잠", "6"],
+            ["낮잠", "3.5"],
+        ]
