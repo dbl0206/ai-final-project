@@ -5,6 +5,31 @@
 프로그램은 `시간` 열의 정수와 `HH:MM~HH:MM` 시간 구간을 분석합니다. 시간 구간은
 경과시간으로 바꾸며, 종료 시각이 시작 시각보다 이르거나 같으면 다음 날로 봅니다.
 
+## 프로젝트 파일
+
+```text
+ai-final-project/
+├── main.py
+├── config.py
+├── test_project.py
+├── data/
+│   └── 수면기록.csv
+├── README.md
+├── prompts.md
+└── reflection.md
+```
+
+## 실행 방법
+
+프로젝트 루트에서 프로그램과 테스트를 실행합니다.
+
+```bash
+python3 main.py
+pytest -q
+```
+
+테스트 실행에는 `pytest`가 필요합니다.
+
 ## 분석 명세
 
 | 칸 | `main.py`의 어디를 보나 | 내가 적는 칸 |
